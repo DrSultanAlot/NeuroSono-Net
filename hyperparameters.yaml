@@ -1,0 +1,41 @@
+# NeuroSono-Net Hyperparameter Configuration
+# ---------------------------------------------------
+
+multi_scale_extraction:
+  kernel_sizes: [3, 5, 7]       # Eq. 2: Conv kernel sizes for 3 branches
+  branch_channels: 64
+  attention_dim: 128            # d — projection dimension in Eq. 4
+  use_batch_norm: true
+  use_residual: true
+
+attention:
+  reduction_ratio: 16           # r in Eq. 6  (SE-style channel attention)
+  spatial_kernel: 7             # 7×7 conv in Eq. 5
+
+regularization:
+  lambda: 0.0001                # L2 regularization λ in Eq. 9
+  dropout: 0.0                  # no dropout (DP acts as regularizer)
+
+optimizer:
+  type: "adam"
+  lr: 0.001
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+
+lr_scheduler:
+  type: "cosine"
+  T_max: 100                    # = n_rounds
+  eta_min: 0.00001
+
+data_augmentation:
+  horizontal_flip: 0.5
+  rotation_degrees: 10
+  translate: [0.05, 0.05]
+
+hardware:
+  # Paper Table 5
+  inference_latency_a100_ms: 12.3
+  inference_latency_t4_ms: 34.2
+  memory_usage_a100_gb: 2.8
+  memory_usage_t4_gb: 1.9
+  total_parameters_M: 61.7      # |θ| used for communication cost calc

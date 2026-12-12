@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "NeuroSono-Net: Federated Learning for Privacy-Preserving Multi-Institution Neonatal Brain Ultrasound Diagnosis"
+abstract: >
+  Official reproducibility package for NeuroSono-Net, a federated learning
+  framework for privacy-preserving neonatal brain ultrasound diagnosis.
+  Achieves 94.8% accuracy across five simulated federated partitions with
+  strong differential privacy guarantees (ε=1.0, δ=10⁻⁵).
+journal-article:
+  journal: "Computers, Materials & Continua"
+  year: 2025
+keywords:
+  - federated learning
+  - neonatal brain ultrasound
+  - differential privacy
+  - medical imaging
+  - deep learning
+license: MIT

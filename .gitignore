@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pth
+*.log
+
+# Data (not committed — download via data_download.py)
+data/raw/
+data/images/
+data/partitions/
+data/annotations.json
+
+# Results
+results/checkpoints/
+results/logs/
+results/figures/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Environment
+.env
+.venv
+env/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kaggle
+~/.kaggle/

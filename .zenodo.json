@@ -1,0 +1,20 @@
+{
+  "title": "NeuroSono-Net: Reproducibility Package",
+  "description": "Official code and configuration for 'NeuroSono-Net: Federated Learning for Privacy-Preserving Multi-Institution Neonatal Brain Ultrasound Diagnosis', Computers, Materials & Continua, 2025.",
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "federated learning",
+    "neonatal brain ultrasound",
+    "differential privacy",
+    "medical imaging",
+    "deep learning",
+    "privacy-preserving AI",
+    "healthcare AI"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.1322001", "relation": "uses", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.8265464", "relation": "uses", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.3904280", "relation": "uses", "scheme": "doi"}
+  ]
+}

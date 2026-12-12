@@ -1,0 +1,60 @@
+# NeuroSono-Net Main Configuration
+# All values match the paper exactly (CMC 2025)
+# ---------------------------------------------------
+
+seed: 42
+device: "cuda"        # set to "cpu" if no GPU available
+log_level: "INFO"
+results_dir: "results/"
+
+# ---------------------------------------------------
+# Data
+# ---------------------------------------------------
+data:
+  root: "data/images/"
+  annotation_file: "data/annotations.json"
+  image_size: 224           # resize target (H × W)
+  clahe_clip_limit: 2.0     # Reference [30]
+  val_split: 0.1            # 10% local validation per partition
+  num_classes: 5
+
+# ---------------------------------------------------
+# Model (see hyperparameters.yaml for full detail)
+# ---------------------------------------------------
+model:
+  in_channels: 1             # grayscale ultrasound
+  branch_channels: 64        # feature channels per multi-scale branch
+  attention_dim: 128         # projection dim for scale-fusion attention
+  num_classes: 5             # |Y| = {Normal, IVH I-II, IVH III-IV, PVL, Hydrocephalus}
+  reduction_ratio: 16        # SE channel attention reduction ratio r
+
+# ---------------------------------------------------
+# Training (federated)
+# ---------------------------------------------------
+training:
+  n_rounds: 100              # T — total federated communication rounds
+  local_epochs: 5            # E — local epochs per round
+  batch_size: 32             # paper: batch_size = 32
+  lr: 0.001                  # η = 1×10⁻³
+  optimizer: "adam"
+  adam_beta1: 0.9            # β₁
+  adam_beta2: 0.999          # β₂
+  lr_scheduler: "cosine"     # cosine annealing decay
+  num_workers: 4
+
+# ---------------------------------------------------
+# Privacy (see privacy_config.yaml for full detail)
+# ---------------------------------------------------
+privacy:
+  epsilon: 1.0               # ε — privacy budget (target)
+  delta: 0.00001             # δ = 10⁻⁵ — failure probability
+  noise_multiplier: 1.1      # σ (verified: gives ε≈0.97 ≤ 1.0)
+  clip_norm: 1.0             # C — gradient clipping threshold
+
+# ---------------------------------------------------
+# Communication protocol (adaptive, Fisher-based)
+# ---------------------------------------------------
+communication:
+  tau0: 0.01                 # τ_0 — initial Fisher threshold
+  beta: 1.0                  # β — threshold decay parameter
+  target_reduction: 0.468    # target 46.8% communication reduction

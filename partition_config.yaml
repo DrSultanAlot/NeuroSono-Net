@@ -1,0 +1,76 @@
+# Federated Partition Configuration — Table 1 (Part B)
+# Five non-IID simulated institutional partitions
+# ---------------------------------------------------
+
+n_partitions: 5
+total_images: 36888
+total_simulated_patients: 5449
+overall_abnormal_pct: 0.341
+label_skew_coefficient: 0.31   # across partitions
+
+partitions:
+  A:
+    simulated_patients: 1247
+    n_images: 8329
+    abnormal_pct: 0.342
+    source_datasets: ["HC18", "FETAL_PLANES_DB"]
+    vendor_simulated: "GE Voluson"
+    ga_range: [28, 40]          # gestational age weeks
+    notes: "Mixed-term cohort; GE Voluson simulation"
+
+  B:
+    simulated_patients: 1089
+    n_images: 7234
+    abnormal_pct: 0.387
+    source_datasets: ["Fetal Head Biometry"]
+    vendor_simulated: "Philips EPIQ"
+    ga_range: [24, 36]          # most preterm — IVH prevalence elevated
+    notes: "Most preterm partition; highest IVH prior; max gradient deviation at round 12"
+
+  C:
+    simulated_patients: 923
+    n_images: 6451
+    abnormal_pct: 0.315
+    source_datasets: ["FETAL_PLANES_DB"]
+    vendor_simulated: "Siemens ACUSON"
+    ga_range: [30, 42]
+    notes: "Post-term range included; ACUSON protocol simulation"
+
+  D:
+    simulated_patients: 1156
+    n_images: 7892
+    abnormal_pct: 0.298          # lowest abnormal proportion
+    source_datasets: ["Fetal Head Biometry", "HC18"]
+    vendor_simulated: "Samsung RS85"
+    ga_range: [26, 38]
+    notes: "Lowest abnormal proportion; Samsung RS85 simulation"
+
+  E:
+    simulated_patients: 1034
+    n_images: 6982
+    abnormal_pct: 0.363
+    source_datasets: ["Ultrasound Fetus Dataset"]
+    vendor_simulated: "GE Logiq"
+    ga_range: [28, 40]
+    notes: "GE Logiq variant; mixed gestational age"
+
+# Label distribution across all partitions (Table 1 / Table 3)
+label_distribution:
+  Normal:        {label: 0, n_samples: 24309, pct: 65.9}
+  IVH_Grade_I_II: {label: 1, n_samples: 4234, pct: 11.5}
+  IVH_Grade_III_IV: {label: 2, n_samples: 2876, pct: 7.8}
+  PVL:           {label: 3, n_samples: 3142, pct: 8.5}
+  Hydrocephalus: {label: 4, n_samples: 2327, pct: 6.3}
+
+# Convergence notes (Section IV.A)
+convergence:
+  plateau_round_neurosononet: 87  # first round within 0.2pp of final accuracy
+  plateau_round_scaffold: 110
+  plateau_round_fedavg: 120
+  plateau_definition: "first round where test accuracy stays within 0.2pp of final value for 5 consecutive rounds"
+
+# Heterogeneity coefficient κ (Section III.E)
+heterogeneity:
+  max_kappa: 0.11               # at round 12 (Partition B)
+  kappa_at_round_25: 0.07
+  kappa_from_round_50: 0.05     # upper bound from round 50 onward

@@ -1,0 +1,45 @@
+# NeuroSono-Net dependencies
+# Paper hardware: NVIDIA A100 (40GB) / T4 (16GB), Python 3.9+
+
+# Deep learning
+torch>=1.13.0
+torchvision>=0.14.0
+
+# Federated learning
+# (FedAvg, FedProx, SCAFFOLD baselines can use Flower or PySyft)
+# flwr>=1.4.0  # optional: for real network simulation
+
+# Differential privacy
+tensorflow-privacy>=0.9.0  # for RDP accountant verification
+# Alternative: autodp>=0.2 (pure Python RDP accountant)
+
+# Image processing
+opencv-python>=4.6.0        # CLAHE (Reference [30])
+Pillow>=9.3.0
+
+# Scientific computing
+numpy>=1.23.0
+scipy>=1.9.0
+scikit-learn>=1.2.0         # metrics, confusion matrix, AUC-ROC
+
+# Data handling
+pandas>=1.5.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Utilities
+tqdm>=4.64.0
+PyYAML>=6.0
+
+# Data download
+zenodo-get>=0.2.1           # for Zenodo datasets
+kaggle>=1.5.16              # for Kaggle datasets
+
+# Testing
+pytest>=7.2.0
+pytest-cov>=4.0.0
+
+# Documentation
+# sphinx>=6.0 (optional)
